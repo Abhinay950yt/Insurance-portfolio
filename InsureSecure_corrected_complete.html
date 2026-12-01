@@ -1,0 +1,1547 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>InsureSecure - Secure Today, Safe Tomorrow</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #0a0a0a;
+            color: #fff;
+            overflow-x: hidden;
+        }
+
+        /* ===== NAVIGATION ===== */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(0, 0, 0, 0.95);
+            backdrop-filter: blur(10px);
+            z-index: 1000;
+            padding: 15px 0;
+            border-bottom: 2px solid #FFD700;
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 20px;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .logo-icon {
+            width: 45px;
+            height: 45px;
+            background: linear-gradient(135deg, #1a3a6b, #FFD700);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+        }
+
+        .logo-text {
+            font-size: 22px;
+            font-weight: 800;
+            color: #FFD700;
+        }
+
+        .logo-sub {
+            font-size: 11px;
+            color: #ccc;
+            display: block;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 25px;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: #fff;
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: #FFD700;
+        }
+
+        .nav-cta {
+            background: linear-gradient(135deg, #FFD700, #FFA500);
+            color: #000 !important;
+            padding: 8px 20px;
+            border-radius: 25px;
+            font-weight: 700 !important;
+        }
+
+        /* ===== HERO SECTION ===== */
+        .hero {
+            min-height: 100vh;
+            background: linear-gradient(135deg, #0a1628 0%, #1a3a6b 50%, #0a1628 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 100px 20px 50px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: 
+                radial-gradient(circle at 20% 50%, rgba(255,215,0,0.1) 0%, transparent 50%),
+                radial-gradient(circle at 80% 20%, rgba(26,58,107,0.3) 0%, transparent 50%);
+        }
+
+        .hero-badge {
+            display: inline-block;
+            background: rgba(255,215,0,0.2);
+            border: 1px solid #FFD700;
+            color: #FFD700;
+            padding: 8px 20px;
+            border-radius: 25px;
+            font-size: 13px;
+            font-weight: 600;
+            margin-bottom: 25px;
+            animation: fadeInDown 1s ease;
+        }
+
+        .hero h1 {
+            font-size: clamp(2.5rem, 6vw, 5rem);
+            font-weight: 900;
+            line-height: 1.1;
+            margin-bottom: 20px;
+            animation: fadeInUp 1s ease 0.2s both;
+        }
+
+        .hero h1 span {
+            color: #FFD700;
+            display: block;
+        }
+
+        .hero p {
+            font-size: clamp(1rem, 2.5vw, 1.3rem);
+            color: #ccc;
+            max-width: 600px;
+            margin: 0 auto 40px;
+            animation: fadeInUp 1s ease 0.4s both;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            flex-wrap: wrap;
+            animation: fadeInUp 1s ease 0.6s both;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #FFD700, #FFA500);
+            color: #000;
+            padding: 16px 40px;
+            border-radius: 50px;
+            font-size: 16px;
+            font-weight: 700;
+            text-decoration: none;
+            border: none;
+            cursor: pointer;
+            transition: transform 0.3s, box-shadow 0.3s;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 40px rgba(255,215,0,0.4);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: #fff;
+            padding: 16px 40px;
+            border-radius: 50px;
+            font-size: 16px;
+            font-weight: 700;
+            text-decoration: none;
+            border: 2px solid #fff;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .btn-secondary:hover {
+            background: #fff;
+            color: #000;
+        }
+
+        /* Floating elements */
+        .floating-cards {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+            pointer-events: none;
+        }
+
+        .float-card {
+            position: absolute;
+            background: rgba(255,255,255,0.05);
+            border: 1px solid rgba(255,215,0,0.2);
+            border-radius: 15px;
+            padding: 15px 20px;
+            font-size: 13px;
+            animation: float 6s ease-in-out infinite;
+        }
+
+        .float-card:nth-child(1) { top: 20%; left: 5%; animation-delay: 0s; }
+        .float-card:nth-child(2) { top: 60%; right: 5%; animation-delay: 2s; }
+        .float-card:nth-child(3) { top: 30%; right: 10%; animation-delay: 4s; }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-20px); }
+        }
+
+        /* Stats */
+        .hero-stats {
+            display: flex;
+            gap: 40px;
+            justify-content: center;
+            margin-top: 60px;
+            flex-wrap: wrap;
+            animation: fadeInUp 1s ease 0.8s both;
+        }
+
+        .stat-item {
+            text-align: center;
+        }
+
+        .stat-number {
+            font-size: 2.5rem;
+            font-weight: 900;
+            color: #FFD700;
+        }
+
+        .stat-label {
+            font-size: 13px;
+            color: #aaa;
+        }
+
+        /* ===== SECTION STYLES ===== */
+        section {
+            padding: 80px 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+
+        .section-title h2 {
+            font-size: clamp(2rem, 4vw, 3rem);
+            font-weight: 800;
+            margin-bottom: 15px;
+        }
+
+        .section-title h2 span {
+            color: #FFD700;
+        }
+
+        .section-title p {
+            color: #aaa;
+            font-size: 1.1rem;
+            max-width: 500px;
+            margin: 0 auto;
+        }
+
+        .title-line {
+            width: 80px;
+            height: 4px;
+            background: linear-gradient(90deg, #FFD700, #FFA500);
+            margin: 15px auto;
+            border-radius: 2px;
+        }
+
+        /* ===== SERVICES SECTION ===== */
+        .services {
+            background: #0f0f0f;
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+        }
+
+        .service-card {
+            background: linear-gradient(135deg, #1a1a1a, #252525);
+            border: 1px solid rgba(255,215,0,0.2);
+            border-radius: 20px;
+            padding: 40px 30px;
+            text-align: center;
+            transition: all 0.4s;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .service-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: linear-gradient(90deg, #FFD700, #FFA500);
+            transform: scaleX(0);
+            transition: transform 0.4s;
+        }
+
+        .service-card:hover::before {
+            transform: scaleX(1);
+        }
+
+        .service-card:hover {
+            transform: translateY(-10px);
+            border-color: #FFD700;
+            box-shadow: 0 20px 60px rgba(255,215,0,0.15);
+        }
+
+        .service-icon {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 35px;
+            margin: 0 auto 25px;
+        }
+
+        .service-card h3 {
+            font-size: 1.4rem;
+            font-weight: 700;
+            margin-bottom: 15px;
+            color: #FFD700;
+        }
+
+        .service-card p {
+            color: #aaa;
+            font-size: 14px;
+            line-height: 1.7;
+        }
+
+        .service-features {
+            list-style: none;
+            margin-top: 20px;
+            text-align: left;
+        }
+
+        .service-features li {
+            padding: 6px 0;
+            font-size: 13px;
+            color: #ccc;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .service-features li::before {
+            content: '✓';
+            color: #FFD700;
+            font-weight: bold;
+        }
+        
+        /* ===== WHY CHOOSE US ===== */
+        .why-us {
+            background: linear-gradient(135deg, #0a1628, #1a3a6b, #0a1628);
+        }
+
+        .why-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 30px;
+        }
+
+        .why-card {
+            text-align: center;
+            padding: 40px 20px;
+            background: rgba(255,255,255,0.05);
+            border-radius: 20px;
+            border: 1px solid rgba(255,215,0,0.15);
+            transition: all 0.3s;
+        }
+
+        .why-card:hover {
+            background: rgba(255,215,0,0.1);
+            border-color: #FFD700;
+            transform: translateY(-5px);
+        }
+
+        .why-icon {
+            font-size: 3rem;
+            margin-bottom: 20px;
+        }
+
+        .why-card h3 {
+            font-size: 1.2rem;
+            font-weight: 700;
+            margin-bottom: 10px;
+            color: #FFD700;
+        }
+
+        .why-card p {
+            color: #aaa;
+            font-size: 13px;
+        }
+
+        /* ===== COMPARISON SECTION ===== */
+        .comparison {
+            background: #0f0f0f;
+        }
+
+        .compare-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .compare-box {
+            border-radius: 20px;
+            padding: 40px 30px;
+        }
+
+        .compare-box.bad {
+            background: linear-gradient(135deg, #1a0a0a, #2a1010);
+            border: 2px solid #ff4444;
+        }
+
+        .compare-box.good {
+            background: linear-gradient(135deg, #0a1a0a, #102a10);
+            border: 2px solid #44ff44;
+        }
+
+        .compare-box h3 {
+            font-size: 1.4rem;
+            font-weight: 800;
+            margin-bottom: 25px;
+            text-align: center;
+        }
+
+        .compare-box.bad h3 { color: #ff4444; }
+        .compare-box.good h3 { color: #44ff44; }
+
+        .compare-list {
+            list-style: none;
+        }
+
+        .compare-list li {
+            padding: 12px 0;
+            border-bottom: 1px solid rgba(255,255,255,0.05);
+            font-size: 14px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        /* ===== TESTIMONIALS ===== */
+        .testimonials {
+            background: linear-gradient(135deg, #0a1628, #1a3a6b);
+        }
+
+        .testimonials-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .testimonial-card {
+            background: rgba(255,255,255,0.08);
+            border-radius: 20px;
+            padding: 35px;
+            border: 1px solid rgba(255,215,0,0.15);
+            transition: all 0.3s;
+        }
+
+        .testimonial-card:hover {
+            border-color: #FFD700;
+            transform: translateY(-5px);
+        }
+
+        .stars {
+            color: #FFD700;
+            font-size: 1.2rem;
+            margin-bottom: 15px;
+        }
+
+        .testimonial-text {
+            color: #ddd;
+            font-size: 14px;
+            line-height: 1.8;
+            font-style: italic;
+            margin-bottom: 20px;
+        }
+
+        .testimonial-author {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .author-avatar {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #FFD700, #FFA500);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: #000;
+        }
+
+        .author-name {
+            font-weight: 700;
+            color: #FFD700;
+        }
+
+        .author-city {
+            font-size: 12px;
+            color: #aaa;
+        }
+
+        /* ===== REAL EXAMPLE ===== */
+        .example {
+            background: #0f0f0f;
+        }
+
+        .example-box {
+            background: linear-gradient(135deg, #1a1a1a, #252525);
+            border-radius: 25px;
+            padding: 50px;
+            border: 1px solid rgba(255,215,0,0.3);
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .example-title {
+            text-align: center;
+            font-size: 1.5rem;
+            font-weight: 800;
+            color: #FFD700;
+            margin-bottom: 30px;
+        }
+
+        .bill-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 25px;
+        }
+
+        .bill-table th {
+            background: rgba(255,215,0,0.2);
+            padding: 12px 15px;
+            text-align: left;
+            font-size: 13px;
+            color: #FFD700;
+        }
+
+        .bill-table td {
+            padding: 12px 15px;
+            border-bottom: 1px solid rgba(255,255,255,0.05);
+            font-size: 14px;
+            color: #ccc;
+        }
+
+        .bill-table .total {
+            font-weight: 800;
+            color: #ff4444;
+            font-size: 1.1rem;
+        }
+
+        .bill-table .saved {
+            font-weight: 800;
+            color: #44ff44;
+            font-size: 1.1rem;
+        }
+
+        .saving-highlight {
+            background: linear-gradient(135deg, rgba(68,255,68,0.1), rgba(68,255,68,0.05));
+            border: 2px solid #44ff44;
+            border-radius: 15px;
+            padding: 25px;
+            text-align: center;
+        }
+
+        .saving-amount {
+            font-size: 2.5rem;
+            font-weight: 900;
+            color: #44ff44;
+        }
+
+        .saving-text {
+            color: #aaa;
+            font-size: 14px;
+        }
+
+        /* ===== CONTACT SECTION ===== */
+        .contact {
+            background: linear-gradient(135deg, #0a1628, #1a3a6b, #0a1628);
+            text-align: center;
+        }
+
+        .contact-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            max-width: 900px;
+            margin: 0 auto 60px;
+        }
+
+        .contact-card {
+            background: rgba(255,255,255,0.08);
+            border-radius: 20px;
+            padding: 40px 30px;
+            border: 1px solid rgba(255,215,0,0.2);
+            transition: all 0.3s;
+        }
+
+        .contact-card:hover {
+            border-color: #FFD700;
+            background: rgba(255,215,0,0.1);
+            transform: translateY(-5px);
+        }
+
+        .contact-icon {
+            font-size: 3rem;
+            margin-bottom: 20px;
+        }
+
+        .contact-card h3 {
+            font-size: 1.2rem;
+            color: #FFD700;
+            margin-bottom: 10px;
+        }
+
+        .contact-card a {
+            color: #fff;
+            font-size: 1.3rem;
+            font-weight: 700;
+            text-decoration: none;
+        }
+
+        .contact-card a:hover {
+            color: #FFD700;
+        }
+
+        /* WhatsApp Float Button */
+        .whatsapp-float {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            z-index: 9999;
+            animation: pulse 2s infinite;
+        }
+
+        .whatsapp-float a {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            background: #25D366;
+            color: #fff;
+            padding: 15px 25px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 16px;
+            box-shadow: 0 5px 30px rgba(37,211,102,0.5);
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+
+        /* ===== CALL BANNER ===== */
+        .call-banner {
+            background: linear-gradient(135deg, #FFD700, #FFA500);
+            padding: 40px 20px;
+            text-align: center;
+        }
+
+        .call-banner h2 {
+            color: #000;
+            font-size: clamp(1.5rem, 3vw, 2.5rem);
+            font-weight: 900;
+            margin-bottom: 10px;
+        }
+
+        .call-banner p {
+            color: #333;
+            font-size: 1rem;
+            margin-bottom: 25px;
+        }
+
+        .call-number {
+            font-size: clamp(2rem, 5vw, 3.5rem);
+            font-weight: 900;
+            color: #000;
+            text-decoration: none;
+            display: block;
+            margin-bottom: 20px;
+        }
+
+        /* ===== LEAD FORM ===== */
+.lead-form-box {
+    max-width: 600px;
+    margin: 0 auto 40px;
+    background: rgba(255,255,255,0.08);
+    border: 1px solid rgba(255,215,0,0.3);
+    border-radius: 20px;
+    padding: 35px 30px;
+    text-align: left;
+}
+.lead-form-box h3 { color: #FFD700; text-align: center; margin-bottom: 8px; }
+.lead-form-box > p { color: #aaa; text-align: center; font-size: 14px; margin-bottom: 25px; }
+.lead-form-box input[type="text"],
+.lead-form-box input[type="tel"],
+.lead-form-box select {
+    width: 100%;
+    padding: 14px 16px;
+    margin-bottom: 14px;
+    border-radius: 10px;
+    border: 1px solid rgba(255,215,0,0.3);
+    background: rgba(0,0,0,0.4);
+    color: #fff;
+    font-size: 15px;
+}
+.lead-form-box select option { color: #000; }
+.lead-form-box .consent { display: flex; gap: 10px; font-size: 12px; color: #aaa; margin-bottom: 18px; }
+.lead-form-box button { width: 100%; justify-content: center; }
+.form-status { min-height: 22px; margin-top: 14px; text-align: center; font-size: 14px; color: #FFD700; }
+.form-status.error { color: #ff7777; }
+.lead-section { background: #0f0f0f; }
+.lead-form-box input[type="email"] { width: 100%; padding: 14px 16px; margin-bottom: 14px; border-radius: 10px; border: 1px solid rgba(255,215,0,0.3); background: rgba(0,0,0,0.4); color: #fff; font-size: 15px; }
+
+        /* ===== INSURANCE TIPS ===== */
+        .tips {
+            background: #0f0f0f;
+        }
+
+        .tips-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+        }
+
+        .tip-card {
+            background: #1a1a1a;
+            border-radius: 15px;
+            padding: 30px;
+            border-left: 4px solid #FFD700;
+            transition: all 0.3s;
+        }
+
+        .tip-card:hover {
+            transform: translateX(5px);
+            background: #222;
+        }
+
+        .tip-number {
+            font-size: 2rem;
+            font-weight: 900;
+            color: #FFD700;
+            opacity: 0.5;
+            margin-bottom: 10px;
+        }
+
+        .tip-card h3 {
+            font-size: 1.1rem;
+            font-weight: 700;
+            margin-bottom: 10px;
+            color: #fff;
+        }
+
+        .tip-card p {
+            color: #aaa;
+            font-size: 13px;
+            line-height: 1.7;
+        }
+
+        /* ===== FOOTER ===== */
+        footer {
+            background: #050505;
+            padding: 60px 20px 30px;
+            border-top: 2px solid #FFD700;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 40px;
+            max-width: 1200px;
+            margin: 0 auto 40px;
+        }
+
+        .footer-brand h3 {
+            color: #FFD700;
+            font-size: 1.5rem;
+            font-weight: 800;
+            margin-bottom: 10px;
+        }
+
+        .footer-brand p {
+            color: #666;
+            font-size: 13px;
+            line-height: 1.7;
+        }
+
+        .footer-links h4 {
+            color: #FFD700;
+            margin-bottom: 15px;
+            font-size: 1rem;
+        }
+
+        .footer-links ul {
+            list-style: none;
+        }
+
+        .footer-links li {
+            padding: 5px 0;
+            color: #666;
+            font-size: 13px;
+            cursor: pointer;
+            transition: color 0.3s;
+        }
+
+        .footer-links li:hover {
+            color: #FFD700;
+        }
+
+        .footer-bottom {
+            text-align: center;
+            color: #444;
+            font-size: 12px;
+            padding-top: 30px;
+            border-top: 1px solid #111;
+        }
+
+        /* ===== ANIMATIONS ===== */
+        @keyframes fadeInDown {
+            from { opacity: 0; transform: translateY(-30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* ===== RESPONSIVE ===== */
+        @media (max-width: 768px) {
+            .nav-links { display: none; }
+            .compare-container { grid-template-columns: 1fr; }
+            .float-card { display: none; }
+            .example-box { padding: 25px; }
+            .hero-stats { gap: 20px; }
+        }
+
+        /* Scroll animations */
+        .reveal {
+            opacity: 0;
+            transform: translateY(40px);
+            transition: all 0.8s ease;
+        }
+
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    </style>
+</head>
+<body>
+
+<!-- ===== NAVIGATION ===== -->
+<nav>
+    <div class="nav-container">
+        <div class="logo">
+            <div class="logo-icon">🛡️</div>
+            <div>
+                <div class="logo-text">InsureSecure</div>
+                <span class="logo-sub">Rishta Bharose Ka</span>
+            </div>
+        </div>
+        <ul class="nav-links">
+            <li><a href="#services">Services</a></li>
+            <li><a href="#why-us">Why Us</a></li>
+            <li><a href="#example">Example</a></li>
+            <li><a href="#testimonials">Reviews</a></li>
+            <li><a href="#contact" class="nav-cta">📞 Contact Now</a></li>
+        </ul>
+    </div>
+</nav>
+
+<!-- ===== HERO SECTION ===== -->
+<section class="hero" id="home">
+    <div class="floating-cards">
+        <div class="float-card">
+            ✅ Cashless Treatment<br>
+            <small style="color:#FFD700">1000+ Hospitals</small>
+        </div>
+        <div class="float-card">
+            🏆 Trusted by<br>
+            <small style="color:#FFD700">10,000+ Families</small>
+        </div>
+        <div class="float-card">
+            ⚡ Claim Support<br>
+            <small style="color:#FFD700">24/7 Available</small>
+        </div>
+    </div>
+
+    <div style="position:relative; z-index:2;">
+        <div class="hero-badge">🛡️ PB Partners — Ek Rishta Bharose Ka</div>
+        
+        <h1>
+            Secure Today,
+            <span>Safe Tomorrow</span>
+        </h1>
+        
+        <p>
+            आपके परिवार की सुरक्षा हमारी जिम्मेदारी है।
+            Health, Life, Vehicle — सभी Insurance एक ही जगह।
+        </p>
+
+        <div class="hero-buttons">
+            <a href="https://wa.me/919311270385" class="btn-primary" target="_blank">
+                💬 WhatsApp Now
+            </a>
+            <a href="tel:+919311270385" class="btn-secondary">
+                📞 Call: +91 93112 70385
+            </a>
+        </div>
+
+        <div class="hero-stats">
+            <div class="stat-item">
+                <div class="stat-number">10K+</div>
+                <div class="stat-label">Happy Clients</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-number">₹50Cr+</div>
+                <div class="stat-label">Claims Settled</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-number">1000+</div>
+                <div class="stat-label">Network Hospitals</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-number">5★</div>
+                <div class="stat-label">Customer Rating</div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ===== SERVICES SECTION ===== -->
+<section class="services" id="services">
+    <div class="container">
+        <div class="section-title reveal">
+            <h2>Our <span>Insurance</span> Services</h2>
+            <div class="title-line"></div>
+            <p>Complete protection for you and your family</p>
+        </div>
+
+        <div class="services-grid">
+            <div class="service-card reveal">
+                <div class="service-icon" style="background: linear-gradient(135deg, rgba(255,68,68,0.2), rgba(255,68,68,0.1));">❤️</div>
+                <h3>🏥 Health Insurance</h3>
+                <p>अपने और परिवार के स्वास्थ्य की सुरक्षा करें</p>
+                <ul class="service-features">
+                    <li>Cashless Treatment</li>
+                    <li>Wide Network Hospitals</li>
+                    <li>Better Claim Support</li>
+                    <li>Tax Benefits under 80D</li>
+                    <li>Family Floater Plans</li>
+                </ul>
+            </div>
+
+            <div class="service-card reveal">
+                <div class="service-icon" style="background: linear-gradient(135deg, rgba(68,255,68,0.2), rgba(68,255,68,0.1));">🛵</div>
+                <h3>🛵 2 Wheeler Insurance</h3>
+                <p>अपनी बाइक/स्कूटर को हर जोखिम से बचाएं</p>
+                <ul class="service-features">
+                    <li>Third Party Coverage</li>
+                    <li>Comprehensive Plan</li>
+                    <li>Quick Renewal</li>
+                    <li>Easy Claim Support</li>
+                    <li>Zero Depreciation</li>
+                </ul>
+            </div>
+
+            <div class="service-card reveal">
+                <div class="service-icon" style="background: linear-gradient(135deg, rgba(68,68,255,0.2), rgba(68,68,255,0.1));">🚗</div>
+                <h3>🚗 4 Wheeler Insurance</h3>
+                <p>अपनी कार को पूरी सुरक्षा दें</p>
+                <ul class="service-features">
+                    <li>Comprehensive Protection</li>
+                    <li>Cashless Garage Network</li>
+                    <li>Best Claim Support</li>
+                    <li>24/7 Roadside Assistance</li>
+                    <li>Zero Depreciation Option</li>
+                </ul>
+            </div>
+
+            <div class="service-card reveal">
+                <div class="service-icon" style="background: linear-gradient(135deg, rgba(255,215,0,0.2), rgba(255,215,0,0.1));">👨‍👩‍👧</div>
+                <h3>👨‍👩‍👧 Life Insurance</h3>
+                <p>परिवार का भविष्य सुरक्षित करें</p>
+                <ul class="service-features">
+                    <li>Financial Protection</li>
+                    <li>Secure Family Future</li>
+                    <li>Peace of Mind</li>
+                    <li>Tax Benefits</li>
+                    <li>Multiple Plan Options</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</section>
+
+    </div>
+</section>
+
+<!-- ===== LEAD FORM SECTION ===== -->
+<section class="lead-section" id="get-quote">
+    <div class="container">
+<!-- ===== LEAD FORM ===== -->
+<div class="lead-form-box reveal">
+    <h3>📋 FREE Quote के लिए Form भरें</h3>
+    <p>हम आपको जल्द call या WhatsApp करेंगे</p>
+
+    <form action="https://api.web3forms.com/submit" method="POST">
+        <input type="hidden" name="access_key" value="1d82f877-3594-412c-bad5-75071b25786d">
+        <input type="hidden" name="subject" value="New Insurance Lead from Website">
+        <input type="checkbox" name="botcheck" style="display:none;">
+
+        <input type="text" name="name" placeholder="आपका नाम" required>
+        <input type="tel" name="phone" placeholder="Mobile Number" pattern="[0-9]{10}" required>
+        <input type="text" name="city" placeholder="City">
+
+        <select name="insurance_type" required>
+            <option value="">Insurance type चुनें</option>
+            <option>Health Insurance</option>
+            <option>2 Wheeler Insurance</option>
+            <option>4 Wheeler Insurance</option>
+            <option>Life Insurance</option>
+            <option>Claim / Renewal Help</option>
+        </select>
+
+        <select name="call_time">
+            <option value="">Call का सही समय</option>
+            <option>Morning (9-12)</option>
+            <option>Afternoon (12-4)</option>
+            <option>Evening (4-9)</option>
+        </select>
+
+        <label class="consent">
+            <input type="checkbox" name="contact_consent" value="Yes" required>
+            मैं सहमत हूँ कि मुझे phone/WhatsApp पर insurance जानकारी के लिए contact किया जाए।
+        </label>
+
+        <button type="submit" class="btn-primary" id="leadSubmitBtn">📩 Submit करें</button>
+        <p id="formStatus" class="form-status" role="status" aria-live="polite"></p>
+    </form>
+</div>
+        
+
+<!-- ===== WHY CHOOSE US ===== -->
+<section class="why-us" id="why-us">
+    <div class="container">
+        <div class="section-title reveal">
+            <h2>Why <span>Choose Us?</span></h2>
+            <div class="title-line"></div>
+            <p>हम सिर्फ Insurance नहीं बेचते, रिश्ता बनाते हैं</p>
+        </div>
+
+        <div class="why-grid">
+            <div class="why-card reveal">
+                <div class="why-icon">🆓</div>
+                <h3>FREE Consultation</h3>
+                <p>जानकारी देने के पैसे नहीं लिए जाते</p>
+            </div>
+            <div class="why-card reveal">
+                <div class="why-icon">🤝</div>
+                <h3>Trusted Advisor</h3>
+                <p>आपकी जरूरत के हिसाब से सही plan</p>
+            </div>
+            <div class="why-card reveal">
+                <div class="why-icon">⚡</div>
+                <h3>Quick Claim Support</h3>
+                <p>Claim time पर हम आपके साथ हैं</p>
+            </div>
+            <div class="why-card reveal">
+                <div class="why-icon">🏆</div>
+                <h3>Best Plans</h3>
+                <p>सभी कंपनियों के best plans की जानकारी</p>
+            </div>
+            <div class="why-card reveal">
+                <div class="why-icon">📱</div>
+                <h3>Always Available</h3>
+                <p>WhatsApp पर 24/7 support</p>
+            </div>
+            <div class="why-card reveal">
+                <div class="why-icon">💯</div>
+                <h3>100% Honest</h3>
+                <p>पारदर्शिता और ईमानदारी हमारी पहचान</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ===== COMPARISON SECTION ===== -->
+<section class="comparison">
+    <div class="container">
+        <div class="section-title reveal">
+            <h2>With vs <span>Without</span> Insurance</h2>
+            <div class="title-line"></div>
+        </div>
+
+        <div class="compare-container reveal">
+            <div class="compare-box bad">
+                <h3>❌ Insurance के बिना</h3>
+                <ul class="compare-list">
+                    <li>😰 पूरी बचत खत्म हो जाती है</li>
+                    <li>💸 कर्ज लेना पड़ता है</li>
+                    <li>🏠 जमीन/गहने बेचने पड़ते हैं</li>
+                    <li>📚 बच्चों की पढ़ाई पर असर</li>
+                    <li>😓 मानसिक तनाव और चिंता</li>
+                    <li>😱 भविष्य असुरक्षित हो जाता है</li>
+                </ul>
+            </div>
+            <div class="compare-box good">
+                <h3>✅ Insurance के साथ</h3>
+                <ul class="compare-list">
+                    <li>💰 बचत सुरक्षित रहती है</li>
+                    <li>🏥 Cashless इलाज मिलता है</li>
+                    <li>😊 परिवार निश्चिंत रहता है</li>
+                    <li>📚 बच्चों का भविष्य सुरक्षित</li>
+                    <li>😌 मन की शांति मिलती है</li>
+                    <li>🌟 भविष्य उज्जवल रहता है</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ===== REAL EXAMPLE ===== -->
+<section class="example" id="example">
+    <div class="container">
+        <div class="section-title reveal">
+            <h2>Real <span>Success Story</span></h2>
+            <div class="title-line"></div>
+            <p>एक असली उदाहरण देखें</p>
+        </div>
+
+        <div class="example-box reveal">
+            <div class="example-title">🏥 Amit Sharma's Case — Jaipur</div>
+            
+            <table class="bill-table">
+                <tr>
+                    <th>खर्च का विवरण</th>
+                    <th>राशि</th>
+                </tr>
+                <tr>
+                    <td>Room Charge (5 दिन)</td>
+                    <td>₹25,000</td>
+                </tr>
+                <tr>
+                    <td>Surgery Charge</td>
+                    <td>₹60,000</td>
+                </tr>
+                <tr>
+                    <td>Doctor Fees</td>
+                    <td>₹20,000</td>
+                </tr>
+                <tr>
+                    <td>Medicines</td>
+                    <td>₹35,000</td>
+                </tr>
+                <tr>
+                    <td>Tests & Reports</td>
+                    <td>₹15,000</td>
+                </tr>
+                <tr>
+                    <td class="total">कुल बिल राशि</td>
+                    <td class="total">₹1,60,000</td>
+                </tr>
+                <tr>
+                    <td class="saved">Claim मिला ✅</td>
+                    <td class="saved">₹1,55,200</td>
+                </tr>
+                <tr>
+                    <td>जेब से खर्च</td>
+                    <td style="color:#aaa">₹4,800 मात्र!</td>
+                </tr>
+            </table>
+
+            <div class="saving-highlight">
+                <div class="saving-amount">₹1,55,200 बचाए!</div>
+                <div class="saving-text">
+                    सिर्फ ₹12,345 सालाना Premium पर ₹1,55,200 का फायदा!<br>
+                    <strong style="color:#FFD700;">यही है Health Insurance की ताकत! 💪</strong>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ===== TIPS SECTION ===== -->
+<section class="tips">
+    <div class="container">
+        <div class="section-title reveal">
+            <h2>Insurance <span>Tips</span></h2>
+            <div class="title-line"></div>
+            <p>जानिए सही Insurance लेने के तरीके</p>
+        </div>
+
+        <div class="tips-grid">
+            <div class="tip-card reveal">
+                <div class="tip-number">01</div>
+                <h3>जल्दी लें, फायदा ज्यादा</h3>
+                <p>जितनी जल्दी Insurance लेंगे, उतना कम Premium देना होगा। उम्र बढ़ने के साथ Premium बढ़ता है।</p>
+            </div>
+            <div class="tip-card reveal">
+                <div class="tip-number">02</div>
+                <h3>Online के बजाय Agent से लें</h3>
+                <p>Online Policy में Claim time पर support नहीं मिलता। Trusted agent से policy लें।</p>
+            </div>
+            <div class="tip-card reveal">
+                <div class="tip-number">03</div>
+                <h3>Family Floater Plan चुनें</h3>
+                <p>पूरे परिवार के लिए एक plan। कम Premium में ज्यादा coverage।</p>
+            </div>
+            <div class="tip-card reveal">
+                <div class="tip-number">04</div>
+                <h3>Sum Insured कम मत रखें</h3>
+                <p>आज के Medical खर्चों को देखते हुए कम से कम ₹5 लाख का Coverage जरूर लें।</p>
+            </div>
+            <div class="tip-card reveal">
+                <div class="tip-number">05</div>
+                <h3>Network Hospitals चेक करें</h3>
+                <p>Policy लेने से पहले अपने शहर के Network Hospitals की list जरूर देखें।</p>
+            </div>
+            <div class="tip-card reveal">
+                <div class="tip-number">06</div>
+                <h3>Renewal Time पर करें</h3>
+                <p>Policy expire होने से पहले renewal करें। Continuity benefit बना रहता है।</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ===== TESTIMONIALS ===== -->
+<section class="testimonials" id="testimonials">
+    <div class="container">
+        <div class="section-title reveal">
+            <h2>Happy <span>Customers</span></h2>
+            <div class="title-line"></div>
+            <p>हमारे clients क्या कहते हैं</p>
+        </div>
+
+        <div class="testimonials-grid">
+            <div class="testimonial-card reveal">
+                <div class="stars">⭐⭐⭐⭐⭐</div>
+                <div class="testimonial-text">"बहुत अच्छी service मिली। Claim time पर इन्होंने पूरी मदद की और सिर्फ 3 दिन में Claim settle हो गया।"</div>
+                <div class="testimonial-author">
+                    <div class="author-avatar">R</div>
+                    <div>
+                        <div class="author-name">Rajesh Kumar</div>
+                        <div class="author-city">📍 Delhi</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="testimonial-card reveal">
+                <div class="stars">⭐⭐⭐⭐⭐</div>
+                <div class="testimonial-text">"Family Floater Plan के बारे में पूरी जानकारी दी। बिल्कुल FREE consultation मिला। बहुत ईमानदार agent हैं।"</div>
+                <div class="testimonial-author">
+                    <div class="author-avatar">P</div>
+                    <div>
+                        <div class="author-name">Priya Sharma</div>
+                        <div class="author-city">📍 Noida</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="testimonial-card reveal">
+                <div class="stars">⭐⭐⭐⭐⭐</div>
+                <div class="testimonial-text">"Car insurance और Health insurance दोनों इन्हीं से लिया। Best price और best service। Highly recommend!"</div>
+                <div class="testimonial-author">
+                    <div class="author-avatar">S</div>
+                    <div>
+                        <div class="author-name">Suresh Gupta</div>
+                        <div class="author-city">📍 Gurgaon</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ===== CALL BANNER ===== -->
+<div class="call-banner">
+    <h2>🔥 आज ही FREE Quote पाएं!</h2>
+    <p>कोई charge नहीं • कोई pressure नहीं • सिर्फ सही जानकारी</p>
+    <a href="tel:+919311270385" class="call-number">📞 +91 93112 70385</a>
+    <div style="display:flex; gap:20px; justify-content:center; flex-wrap:wrap;">
+        <a href="tel:+919311270385" class="btn-primary" style="background:#000; color:#FFD700;">
+            📞 Call Now
+        </a>
+        <a href="https://wa.me/919311270385?text=Hello! I want to know about Insurance plans." class="btn-primary" target="_blank" style="background:#25D366; color:#fff;">
+            💬 WhatsApp Now
+        </a>
+    </div>
+</div>
+
+<!-- ===== CONTACT SECTION ===== -->
+<section class="contact" id="contact">
+    <div class="container">
+        <div class="section-title reveal">
+            <h2>📞 <span>Contact Us</span></h2>
+            <div class="title-line"></div>
+            <p>हम हमेशा आपकी सेवा में तैयार हैं</p>
+        </div>
+
+        <div class="contact-cards">
+            <div class="contact-card reveal">
+                <div class="contact-icon">📞</div>
+                <h3>Call Us</h3>
+                <a href="tel:+919311270385">+91 93112 70385</a>
+                <p style="color:#aaa; font-size:12px; margin-top:10px;">Mon - Sun: 9 AM - 9 PM</p>
+            </div>
+
+            <div class="contact-card reveal">
+                <div class="contact-icon">💬</div>
+                <h3>WhatsApp</h3>
+                <a href="https://wa.me/919311270385" target="_blank">+91 93112 70385</a>
+                <p style="color:#aaa; font-size:12px; margin-top:10px;">24/7 Available</p>
+            </div>
+
+            <div class="contact-card reveal">
+                <div class="contact-icon">🕐</div>
+                <h3>Working Hours</h3>
+                <a href="tel:+919311270385" style="font-size:1rem;">9 AM — 9 PM</a>
+                <p style="color:#aaa; font-size:12px; margin-top:10px;">All Days Available</p>
+            </div>
+        </div>
+
+        <!-- Services Banner -->
+        <div style="background: rgba(255,215,0,0.1); border: 1px solid #FFD700; border-radius: 20px; padding: 30px; text-align: center;" class="reveal">
+            <h3 style="color:#FFD700; font-size:1.3rem; margin-bottom:15px;">हम इन Services में Help करते हैं</h3>
+            <div style="display:flex; gap:20px; justify-content:center; flex-wrap:wrap;">
+                <span style="background:rgba(255,215,0,0.2); padding:8px 20px; border-radius:25px; font-size:14px;">❤️ Health Insurance</span>
+                <span style="background:rgba(255,215,0,0.2); padding:8px 20px; border-radius:25px; font-size:14px;">🛵 2 Wheeler Insurance</span>
+                <span style="background:rgba(255,215,0,0.2); padding:8px 20px; border-radius:25px; font-size:14px;">🚗 4 Wheeler Insurance</span>
+                <span style="background:rgba(255,215,0,0.2); padding:8px 20px; border-radius:25px; font-size:14px;">👨‍👩‍👧 Life Insurance</span>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ===== FOOTER ===== -->
+<footer>
+    <div class="footer-grid">
+        <div class="footer-brand">
+            <h3>🛡️ InsureSecure</h3>
+            <p style="color:#555; font-size:13px; line-height:1.8;">
+                Rishta Bharose Ka<br>
+                आपकी सुरक्षा हमारी प्राथमिकता है।<br>
+                PB Partners Authorized Agent
+            </p>
+        </div>
+        <div class="footer-links">
+            <h4>Services</h4>
+            <ul>
+                <li>❤️ Health Insurance</li>
+                <li>🛵 2 Wheeler Insurance</li>
+                <li>🚗 4 Wheeler Insurance</li>
+                <li>👨‍👩‍👧 Life Insurance</li>
+            </ul>
+        </div>
+        <div class="footer-links">
+            <h4>Contact</h4>
+            <ul>
+                <li>📞 +91 93112 70385</li>
+                <li>💬 WhatsApp: +91 93112 70385</li>
+                <li>🕐 9 AM - 9 PM (All Days)</li>
+                <li>🆓 FREE Consultation</li>
+            </ul>
+        </div>
+        <div class="footer-links">
+            <h4>Quick Links</h4>
+            <ul>
+                <li onclick="scrollToSection('services')">Our Services</li>
+                <li onclick="scrollToSection('why-us')">Why Choose Us</li>
+                <li onclick="scrollToSection('example')">Success Story</li>
+                <li onclick="scrollToSection('contact')">Contact Us</li>
+            </ul>
+        </div>
+    </div>
+    <div class="footer-bottom">
+        <p>© 2025 InsureSecure | PB Partners Authorized | All Rights Reserved</p>
+        <p style="margin-top:8px;">📞 +91 93112 70385 | 💬 WhatsApp: +91 93112 70385</p>
+        <p style="margin-top:8px; color:#333;">
+            "सही Insurance चुनें, बेहतर भविष्य बनाएं — हमेशा आपके साथ 🙏"
+        </p>
+    </div>
+</footer>
+
+<!-- ===== WHATSAPP FLOATING BUTTON ===== -->
+<div class="whatsapp-float">
+    <a href="https://wa.me/919311270385?text=Hello! I want to know about Insurance plans. Please help me." target="_blank">
+        💬 WhatsApp Us
+    </a>
+</div>
+
+<!-- ===== JAVASCRIPT ===== -->
+<script>
+    // Web3Forms submission + WhatsApp click-to-chat handoff.
+    const leadForm = document.querySelector('.lead-form-box form');
+    if (leadForm) {
+        leadForm.addEventListener('submit', async function (event) {
+            event.preventDefault();
+            const status = document.getElementById('formStatus');
+            const button = document.getElementById('leadSubmitBtn');
+            const data = new FormData(leadForm);
+            const name = String(data.get('name') || '').trim();
+            const phone = String(data.get('phone') || '').replace(/\D/g, '');
+            const city = String(data.get('city') || '').trim();
+            const insurance = String(data.get('insurance_type') || '').trim();
+            const callTime = String(data.get('call_time') || 'Not specified').trim();
+
+            if (!/^[0-9]{10}$/.test(phone)) {
+                status.textContent = 'कृपया सही 10-digit mobile number डालें।';
+                status.className = 'form-status error';
+                return;
+            }
+
+            button.disabled = true;
+            button.textContent = 'Submitting...';
+            status.textContent = 'आपकी enquiry भेजी जा रही है...';
+            status.className = 'form-status';
+
+            try {
+                const response = await fetch(leadForm.action, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+                    body: JSON.stringify(Object.fromEntries(data.entries()))
+                });
+                const result = await response.json();
+                if (!response.ok || !result.success) {
+                    throw new Error(result.message || 'Form submission failed.');
+                }
+
+                status.textContent = 'धन्यवाद! आपकी enquiry सफलतापूर्वक भेज दी गई है। WhatsApp खुल रहा है...';
+                status.className = 'form-status';
+                const message = [
+                    'New Insurance Enquiry - InsureSecure',
+                    'Name: ' + name,
+                    'Mobile: ' + phone,
+                    'City: ' + (city || 'Not provided'),
+                    'Insurance: ' + insurance,
+                    'Preferred call time: ' + callTime
+                ].join('\n');
+                const whatsappUrl = 'https://wa.me/919311270385?text=' + encodeURIComponent(message);
+                window.location.href = whatsappUrl;
+                leadForm.reset();
+            } catch (error) {
+                console.error('Web3Forms error:', error);
+                status.textContent = 'Enquiry नहीं भेजी जा सकी। कृपया दोबारा कोशिश करें या सीधे WhatsApp करें।';
+                status.className = 'form-status error';
+            } finally {
+                button.disabled = false;
+                button.textContent = '📩 Submit करें';
+            }
+        });
+    }
+
+    // Scroll reveal animation
+    const reveals = document.querySelectorAll('.reveal');
+    
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                entry.target.classList.add('active');
+            }
+        });
+    }, { threshold: 0.1 });
+
+    reveals.forEach(el => observer.observe(el));
+
+    // Smooth scroll
+    function scrollToSection(id) {
+        document.getElementById(id).scrollIntoView({ behavior: 'smooth' });
+    }
+
+    // Nav link smooth scroll
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+        anchor.addEventListener('click', function(e) {
+            e.preventDefault();
+            const target = document.querySelector(this.getAttribute('href'));
+            if (target) target.scrollIntoView({ behavior: 'smooth' });
+        });
+    });
+
+    // Counter animation
+    function animateCounter(el, target, prefix = '', suffix = '') {
+        let count = 0;
+        const step = target / 50;
+        const timer = setInterval(() => {
+            count += step;
+            if (count >= target) {
+                count = target;
+                clearInterval(timer);
+            }
+            el.textContent = prefix + Math.floor(count) + suffix;
+        }, 40);
+    }
+</script>
+
+</body>
+</html>
