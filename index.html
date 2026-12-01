@@ -385,7 +385,46 @@
             color: #FFD700;
             font-weight: bold;
         }
+        
+<!-- ===== LEAD FORM ===== -->
+<div class="lead-form-box reveal">
+    <h3>📋 FREE Quote के लिए Form भरें</h3>
+    <p>हम आपको जल्द call या WhatsApp करेंगे</p>
 
+    <form action="https://api.web3forms.com/submit" method="POST">
+        <input type="hidden" name="access_key" value="1d82f877-3594-412c-bad5-75071b25786d">
+        <input type="hidden" name="subject" value="New Insurance Lead from Website">
+        <input type="checkbox" name="botcheck" style="display:none;">
+
+        <input type="text" name="name" placeholder="आपका नाम" required>
+        <input type="tel" name="phone" placeholder="Mobile Number" pattern="[0-9]{10}" required>
+        <input type="text" name="city" placeholder="City">
+
+        <select name="insurance_type" required>
+            <option value="">Insurance type चुनें</option>
+            <option>Health Insurance</option>
+            <option>2 Wheeler Insurance</option>
+            <option>4 Wheeler Insurance</option>
+            <option>Life Insurance</option>
+            <option>Claim / Renewal Help</option>
+        </select>
+
+        <select name="call_time">
+            <option value="">Call का सही समय</option>
+            <option>Morning (9-12)</option>
+            <option>Afternoon (12-4)</option>
+            <option>Evening (4-9)</option>
+        </select>
+
+        <label class="consent">
+            <input type="checkbox" required>
+            मैं सहमत हूँ कि मुझे phone/WhatsApp पर insurance जानकारी के लिए contact किया जाए।
+        </label>
+
+        <button type="submit" class="btn-primary">📩 Submit करें</button>
+    </form>
+</div>
+        
         /* ===== WHY CHOOSE US ===== */
         .why-us {
             background: linear-gradient(135deg, #0a1628, #1a3a6b, #0a1628);
@@ -727,6 +766,34 @@
             display: block;
             margin-bottom: 20px;
         }
+
+        /* ===== LEAD FORM ===== */
+.lead-form-box {
+    max-width: 600px;
+    margin: 0 auto 40px;
+    background: rgba(255,255,255,0.08);
+    border: 1px solid rgba(255,215,0,0.3);
+    border-radius: 20px;
+    padding: 35px 30px;
+    text-align: left;
+}
+.lead-form-box h3 { color: #FFD700; text-align: center; margin-bottom: 8px; }
+.lead-form-box > p { color: #aaa; text-align: center; font-size: 14px; margin-bottom: 25px; }
+.lead-form-box input[type="text"],
+.lead-form-box input[type="tel"],
+.lead-form-box select {
+    width: 100%;
+    padding: 14px 16px;
+    margin-bottom: 14px;
+    border-radius: 10px;
+    border: 1px solid rgba(255,215,0,0.3);
+    background: rgba(0,0,0,0.4);
+    color: #fff;
+    font-size: 15px;
+}
+.lead-form-box select option { color: #000; }
+.lead-form-box .consent { display: flex; gap: 10px; font-size: 12px; color: #aaa; margin-bottom: 18px; }
+.lead-form-box button { width: 100%; justify-content: center; }
 
         /* ===== INSURANCE TIPS ===== */
         .tips {
